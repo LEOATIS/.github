@@ -1,105 +1,85 @@
-<h1 align="center">LEOATIS</h1>
-
-<p align="center"><i>Latent Edge. Operational Alpha. Truth In Signal.</i></p>
+<p align="center">
+  <a href="https://www.ayvid.ai">
+    <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-banner.png" alt="AYVID: financial research that shows its work" width="100%">
+  </a>
+</p>
 
 <p align="center">
-  <img alt="Status" src="https://img.shields.io/badge/status-building-brightgreen">
-  <img alt="Stack" src="https://img.shields.io/badge/stack-Python%20%7C%20LangGraph%20%7C%20Neo4j%20%7C%20FastAPI%20%7C%20C%2B%2B-blue">
-  <img alt="Domain" src="https://img.shields.io/badge/domain-quant%20finance%20%2F%20AI%20agents-black">
-  <img alt="Focus" src="https://img.shields.io/badge/focus-0%E2%86%921%20systems-orange">
+  <a href="https://www.ayvid.ai"><b>ayvid.ai</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/LEOATIS/AYVID"><b>Source</b></a> &nbsp;·&nbsp;
+  <a href="https://likhith.ayvid.ai"><b>Founder</b></a> &nbsp;·&nbsp;
+  <a href="mailto:likhith@ayvid.ai"><b>likhith@ayvid.ai</b></a>
+</p>
+
+<p align="center">
+  <img alt="Research only, no orders" src="https://img.shields.io/badge/research%20only-no%20orders-0E2AC5">
+  <img alt="Sources: SEC EDGAR filings" src="https://img.shields.io/badge/sources-SEC%20EDGAR%20filings-2F69FF">
+  <img alt="Stack" src="https://img.shields.io/badge/stack-Python%20%7C%20Next.js%20%7C%20Neo4j%20%7C%20LangGraph-081C8F">
 </p>
 
 ---
 
-## About
+### <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-mark.svg" height="20" alt=""> What AYVID is
 
-LEOATIS is where I build **0→1 systems at the intersection of applied AI and capital markets** — full-stack platforms that go from raw data ingestion to live execution, end to end, by one person.
+**AYVID is evidence-first AI financial research.** When a shock hits a market (an outage, a supply bottleneck, a new export rule), general AI tools summarise the headline and guess at the arithmetic. AYVID traces which companies are exposed one, two and three steps away along the supply chain, computes every figure from SEC filings in code, and links every sentence to the filing or calculation it came from.
 
-I don't ship demos. I ship production-grade infrastructure with the same primitives institutional desks use: LLM agent swarms, graph databases, C++ watchdogs, real expiry calendars, real broker integrations, and real risk math.
+Save a thesis with the conditions that would break it, and AYVID keeps checking them as new data lands.
 
----
+AYVID is a research tool. It places no orders and makes no return promises.
 
-## Flagship Project — **[AYVID](https://github.com/LEOATIS/AYVID)**
+### <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-mark.svg" height="20" alt=""> How an answer is built
 
-> **Asymmetric Yield Via Intelligent Decisions** — an AI-native quantitative hedge fund that trades two parallel tracks: index futures & options across 20 global markets, and equity investments across 50+ dynamically-screened stocks.
-
-### The thesis in one line
-
-**Supply chain shocks propagate through hidden dependencies. GPT-4o extracts the entities, Neo4j traces N-th order causal paths, and a 4-agent LangGraph pipeline identifies downstream victims before the market prices them in.**
-
-### Why this is hard
-
-- LLM agent debates are slow (seconds) but markets move in milliseconds.
-- Real options trading needs real expiry calendars, real Greeks, real lot math — not toys.
-- Broker reconnects, LLM outages, Neo4j timeouts all happen. The system can't die.
-- Backtests lie unless you simulate the same shock-interception logic you run live.
-
-### How AYVID solves it
-
-| Challenge | Solution |
+| Step | What happens |
 |---|---|
-| LLM latency during market hours | **Three-tier execution**: Tier 1 pre-computes a `SignalBook` offline → Tier 2 sub-100ms fast path with zero LLM calls → Tier 3 async shock override with streaming LLM |
-| Stale signals during breaking news | News-aware **shock interceptor** derives directional bias from event metadata (not lagging price), invalidates cache, writes defensive HOLDs until LLM re-confirms |
-| Catastrophic option trade losses | **Hard -1R stop**, mathematically clamped. No F&O trade can lose more than 1× its initial risk. Ever. |
-| Weak signal overtrading | **Dynamic conviction** (0.50–0.85) from z-score depth × RSI depth × volume × factor composite. Per-index cooldowns after losses. 50% portfolio F&O cap. |
-| Process crashes leaving open positions | Independent **C++ kill switch** reads mmap at 10Hz with seqlock IPC, SIGKILLs Python on drawdown breach |
-| Broker disconnects | Idempotency gate + orphan-bracket cancellation + full position-reconciliation sequence on every IB reconnect |
-| External API flakiness | Tenacity exponential backoff on every external call + chaos-engineering test suite simulating LLM / IB / OpenBB / Neo4j outages |
+| **Ask** | Tickers are resolved per exchange. Ambiguity is surfaced, not guessed. |
+| **Retrieve** | Statements come live from SEC EDGAR, with daily prices and the supply-chain graph. |
+| **Verify** | Margins, growth, volatility and drawdown are computed in Python. Period, currency and scale mismatches are refused. |
+| **Analyse** | Shocks propagate through supplier, customer and competitor links, ranked by dependence. |
+| **Inspect** | Every citation opens the filing, or the formula and inputs behind a number. |
+| **Monitor** | "What changed?" re-checks a saved thesis. Missing data reads unknown, never zero. |
 
-### What's actually inside
+Models never write the numbers. Every sentence is labelled as a reported fact, a deterministic calculation, a management statement, a model interpretation or an unverified hypothesis.
 
-A **modular monolith**, ~50k lines of Python, one repo, strict dependency inversion.
+### <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-mark.svg" height="20" alt=""> What we measure, including what didn't work
 
-```
- Data Primitives      →   Graph Intelligence    →   Execution Engine
- OpenBB, Finnhub,         LangGraph 4-agent         Kelly sizing,
- SEC EDGAR, Reddit,       causal pipeline            Black-Scholes,
- GPT-4o NER,              (Strategist → Mapper       real expiry
- universe builder,        → Auditor → Supervisor),   calendars,
- tiered continuous        Bayesian multi-analyst     IB bracket orders,
- ingestion worker         debate, Neo4j + Qdrant     C++ kill switch
-                          shock propagation
-```
+- **Citation accuracy.** 25 questions on 10 large caps, every answer re-checked against SEC EDGAR: of 175 checked sentences, 115 matched the filing exactly, 0 disagreed, and 60 were price calculations with no filing to check. ([eval](https://github.com/LEOATIS/AYVID/blob/main/document/evals/citation_accuracy.json))
+- **Shock Lab.** 20 historical shocks from 2018 to 2025, replayed on paper and point-in-time, using only the 2,325 supplier, customer and competitor links filed with the SEC before each shock. It comes out about even, and the interval for the mean still includes zero, so it is not evidence of an edge. It tests whether the graph finds the right companies, not whether it makes money. ([rerun](https://github.com/LEOATIS/AYVID/blob/main/document/backtests/pit_rerun_v2.json))
+- **We withdrew our first backtest.** It mixed simulated trades with real ones and picked the exposed companies in hindsight, so we took it down and published the rerun instead.
 
-Plus: FastAPI REST+SSE backend · Typer+Rich CLI with 40 commands and a live dashboard · pytest including chaos/resilience suite · Docker Compose with Neo4j + QuestDB.
+### <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-mark.svg" height="20" alt=""> What's in the repo
 
-### Validated on real historical shocks
-
-Back-tested end-to-end on five named shock scenarios — Suez Canal 2021, Semiconductor Shortage 2022, Russia-Ukraine 2022, COVID Crash 2020, US-China Tariff 2018 — with supply-chain shock context injected into the same path used at runtime:
-
-| Metric | Result |
+| Part | What it is |
 |---|---|
-| Annualized Return | **+18.4%** |
-| Sortino Ratio | **1.38** |
-| Calmar Ratio | **4.08** |
-| Graph Intelligence PnL contribution | **+27.2%** across 437 trades |
-| Best scenario (Semiconductor 2022) | **+21.8%** @ Sharpe 1.19 |
-| COVID Crash 2020 | **+10.8%** @ Sharpe 1.78 |
+| **Research workspace** | Ask about a company, an event or a comparison. Cited answers, theses, screener and watchlists. |
+| **Shock Lab** | The engine underneath: detects shocks, propagates them through a supply-chain graph and replays them historically. Paper only. |
+| **Website** | The public site at [ayvid.ai](https://www.ayvid.ai). |
 
-### Tech stack
+`Python` · `FastAPI` · `LangGraph` · `Neo4j` · `Qdrant` · `QuestDB` · `Next.js` · `C++` · `Docker`
 
-`Python 3.11` · `LangGraph` · `GPT-4o` · `Claude 3.5 Sonnet` · `Neo4j 5 (APOC + GDS)` · `Qdrant` · `QuestDB` · `OpenBB SDK` · `ib_async` · `FastAPI` · `Typer + Rich` · `Pydantic` · `Tenacity` · `C++` (kill switch) · `mmap + seqlock IPC` · `pytest` · `Docker Compose`
+The research workspace has no import path to the execution code, and CI enforces it.
 
----
+### <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-mark.svg" height="20" alt=""> Founder
 
-## Philosophy
+**[Likhith Manjunatha](https://likhith.ayvid.ai)** builds AYVID end to end: data, graph, backend, workspace and site.
 
-- **Build end to end.** Data ingestion, model, backend, CLI, execution, broker, watchdog, tests — all of it.
-- **No toys.** If it doesn't handle real expiry calendars, real reconnects, real partial fills, it doesn't count.
-- **Alpha is in the details.** -1R clamps, DTE-scaled sizing, per-index cooldowns, seqlock reads. Every detail is load-bearing.
-- **Ship.** Opinions without running code are noise.
+- Software Engineer Apprentice at Mercedes-Benz R&D India, Bengaluru
+- Previously software engineer at EXO Drones (ROS 2 and NVIDIA Isaac autonomy) and data infrastructure engineer at IEEE DataPort (PySpark ETL pipelines)
+- One of 12 builders picked from 16,000 applicants for the Nas Daily AI Residency in Dubai
+- Computer Science and Engineering, BMS College of Engineering, Bengaluru
 
----
+<!-- TODO(Likhith): add one line on who uses AYVID today, only what you're happy to make public. -->
 
-## What's next on LEOATIS
-
-- Live paper-trading loop with auto-execute gated on SignalBook conviction
-- Swift/iOS front-end for live portfolio + signal monitoring (build target iOS 26)
-- Expanded shock corpus with continuous NER on live news firehose
-- Hopsworks feature store sync for multi-horizon model retraining
+[LinkedIn](https://linkedin.com/in/likhithmanjunath) · [GitHub](https://github.com/Likhith-BlueLotus) · [likhith@ayvid.ai](mailto:likhith@ayvid.ai)
 
 ---
 
 <p align="center">
-  <a href="https://github.com/LEOATIS/AYVID"><b>→ Explore AYVID</b></a>
+  <a href="https://www.ayvid.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-wordmark-dark.svg">
+      <img src="https://raw.githubusercontent.com/LEOATIS/.github/main/profile/assets/ayvid-wordmark-light.svg" alt="AYVID" height="96">
+    </picture>
+  </a>
 </p>
+
+<p align="center"><sub>LEOATIS · Latent Edge. Operational Alpha. Truth In Signal.</sub></p>
